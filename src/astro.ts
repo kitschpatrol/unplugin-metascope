@@ -2,7 +2,6 @@
  * This entry file is for Astro integration.
  *
  * Astro is not an official unplugin target, so there is no `metascope.astro`.
- * Astro builds with Vite, and this integration registers the Vite plugin.
  *
  * The package omits the `astro-integration` keyword because `astro add` imports
  * integrations from the package root, not from `/astro`.
@@ -11,15 +10,13 @@
  */
 
 import type { AstroIntegration } from 'astro'
+import { fileURLToPath } from 'node:url'
 import type { Options } from './core/options'
-import { metascope } from './index'
+import { writeMetadataFile } from './core/metadata-file'
+import { resolveOptions } from './core/options'
 
 /**
  * Astro integration
- *
- * The default `include` option skips `.astro` files. If you add them, the
- * default `enforce: 'pre'` passes the plugin their source before Astro compiles
- * it.
  *
  * @example
  * 	;```ts
@@ -32,35 +29,19 @@ import { metascope } from './index'
  * 	})
  * 	```
  */
-export default function astro(options?: Options): AstroIntegration {
+export default function astro(rawOptions?: Options): AstroIntegration {
+	const options = resolveOptions(rawOptions)
+	let root: string | undefined
+
 	return {
 		hooks: {
-			'astro:config:setup'({ updateConfig }) {
-				updateConfig({ vite: { plugins: [metascope.vite(options)] } })
+			async 'astro:build:done'({ dir, logger }) {
+				const filePath = await writeMetadataFile(fileURLToPath(dir), options, root)
+				logger.info(`Wrote ${filePath}`)
 			},
-
-			// Other available hooks, in the order they run. Uncomment as needed.
-			// https://docs.astro.build/en/reference/integrations-reference/
-
-			// All commands
-			// 'astro:route:setup'({ logger, route }) {},
-			// 'astro:routes:resolved'({ logger, routes }) {},
-			// 'astro:config:done'({ buildOutput, config, injectTypes, logger, setAdapter }) {},
-
-			// Development server
-			// 'astro:server:setup'({ logger, refreshContent, server, toolbar }) {},
-			// 'astro:server:start'({ address, logger }) {},
-			// 'astro:server:done'({ logger }) {},
-
-			// Production build
-			// 'astro:build:start'({ logger, setPrerenderer }) {},
-			// 'astro:build:setup'({ logger, pages, target, updateConfig, vite }) {},
-			// 'astro:build:ssr'({ logger, manifest, middlewareEntryPoint }) {},
-			// 'astro:build:generated'({ dir, logger, routeToHeaders }) {},
-			// 'astro:build:done'({ assets, collections, dir, logger, pages }) {},
-
-			// Requires `experimental.collectionMetadata`, runs before the server or build starts
-			// 'astro:collections:resolved'({ collections, logger }) {},
+			'astro:config:done'({ config }) {
+				root = fileURLToPath(config.root)
+			},
 		},
 		name: 'unplugin-metascope',
 	}
