@@ -1,6 +1,8 @@
 const app = document.querySelector('#app')
 
 if (app) {
-	// Replaced by the plugin at build time
-	app.textContent = '__UNPLUGIN__'
+	const response = await fetch('/version.json')
+	app.textContent = await response.text()
 }
+
+export {}
