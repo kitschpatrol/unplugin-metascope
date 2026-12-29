@@ -1,7 +1,9 @@
 import type { InlineConfig } from 'vite'
+import type { PluginOption } from 'vite5'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { build, createBuilder } from 'vite'
+import { build as buildVite5 } from 'vite5'
 import { describe, expect, it } from 'vitest'
 import metascope from '../src/vite'
 import { createProject, findFiles, readJson } from './project'
@@ -54,6 +56,31 @@ describe('vite', () => {
 
 		expect(await findFiles(path.join(directory, 'dist'), 'main.js')).toHaveLength(1)
 		expect(await findFiles(path.join(directory, 'dist'), 'version.json')).toEqual([])
+	})
+
+	it('should only save the file with client output in Vite 5', async () => {
+		const { directory, expected } = await createProject()
+
+		for (const ssr of [false, './main.js']) {
+			await buildVite5({
+				build: {
+					outDir: ssr === false ? 'dist/client' : 'dist/server',
+					ssr,
+					// Vite discards server assets by default, but some frameworks keep them
+					ssrEmitAssets: true,
+				},
+				configFile: false,
+				logLevel: 'error',
+				plugins: [metascope() as PluginOption],
+				root: directory,
+			})
+		}
+
+		expect(await findFiles(path.join(directory, 'dist'), 'main.js')).toEqual(['server/main.js'])
+		expect(await findFiles(path.join(directory, 'dist'), 'version.json')).toEqual([
+			'client/version.json',
+		])
+		expect(await readJson(directory, 'dist/client/version.json')).toEqual(expected)
 	})
 
 	it('should describe the project that contains the Vite root', async () => {
