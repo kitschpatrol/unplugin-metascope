@@ -20,6 +20,7 @@
 		"bun",
 		"astro",
 		"withastro",
+		"nuxt",
 		"npm-package"
 	],
 	"homepage": "https://github.com/kitschpatrol/unplugin-metascope",
@@ -43,6 +44,7 @@
 		"./bun": "./dist/bun.js",
 		"./esbuild": "./dist/esbuild.js",
 		"./farm": "./dist/farm.js",
+		"./nuxt": "./dist/nuxt.js",
 		"./package.json": "./package.json",
 		"./rolldown": "./dist/rolldown.js",
 		"./rollup": "./dist/rollup.js",
@@ -84,6 +86,8 @@
 		"@farmfe/core": ">=2.0.2",
 		"@kitschpatrol/chagent": "^0.11.0",
 		"@kitschpatrol/shared-config": "^8.16.0",
+		"@nuxt/kit": "^4.7.1",
+		"@nuxt/schema": "^4.7.1",
 		"@rsbuild/core": "^2.3.10",
 		"@rspack/core": "^2.3.7",
 		"@vitest/browser-playwright": "^5.1.2",
@@ -102,6 +106,8 @@
 	},
 	"peerDependencies": {
 		"@farmfe/core": ">=1",
+		"@nuxt/kit": "^3.3.0 || ^4",
+		"@nuxt/schema": "^3.3.0 || ^4",
 		"@rsbuild/core": "^1.0.1 || ^2",
 		"@rspack/core": "^1 || ^2",
 		"astro": "^4 || ^5 || ^6 || ^7",
@@ -113,6 +119,12 @@
 	},
 	"peerDependenciesMeta": {
 		"@farmfe/core": {
+			"optional": true
+		},
+		"@nuxt/kit": {
+			"optional": true
+		},
+		"@nuxt/schema": {
 			"optional": true
 		},
 		"@rsbuild/core": {
