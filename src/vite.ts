@@ -4,7 +4,7 @@
  * @module
  */
 
-import { starter } from './index'
+import { metascope } from './index'
 
 /**
  * Vite plugin
@@ -12,13 +12,13 @@ import { starter } from './index'
  * @example
  * 	;```ts
  * 	// vite.config.ts
- * 	import starter from 'unplugin-metascope/vite'
+ * 	import metascope from 'unplugin-metascope/vite'
  *
  * 	export default defineConfig({
- * 	  plugins: [starter()],
+ * 	  plugins: [metascope()],
  * 	})
  * 	```
  */
-const { vite } = starter
+const { vite } = metascope
 export default vite
 export { vite as 'module.exports' }

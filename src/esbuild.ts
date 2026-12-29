@@ -4,7 +4,7 @@
  * @module
  */
 
-import { starter } from './index'
+import { metascope } from './index'
 
 // @case-police-ignore esbuild
 
@@ -14,11 +14,11 @@ import { starter } from './index'
  * @example
  * 	;```ts
  * 	import { build } from 'esbuild'
- * 	import starter from 'unplugin-metascope/esbuild'
+ * 	import metascope from 'unplugin-metascope/esbuild'
  *
- * 	build({ plugins: [starter()] })
+ * 	build({ plugins: [metascope()] })
  * 	```
  */
-const { esbuild } = starter
+const { esbuild } = metascope
 export default esbuild
 export { esbuild as 'module.exports' }

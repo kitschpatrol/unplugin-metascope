@@ -1,7 +1,7 @@
 /**
  * This entry file is for Astro integration.
  *
- * Astro is not an official unplugin target, so there is no `starter.astro`.
+ * Astro is not an official unplugin target, so there is no `metascope.astro`.
  * Astro builds with Vite, and this integration registers the Vite plugin.
  *
  * The package omits the `astro-integration` keyword because `astro add` imports
@@ -12,7 +12,7 @@
 
 import type { AstroIntegration } from 'astro'
 import type { Options } from './core/options'
-import { starter } from './index'
+import { metascope } from './index'
 
 /**
  * Astro integration
@@ -25,10 +25,10 @@ import { starter } from './index'
  * 	;```ts
  * 	// astro.config.ts
  * 	import { defineConfig } from 'astro/config'
- * 	import starter from 'unplugin-metascope/astro'
+ * 	import metascope from 'unplugin-metascope/astro'
  *
  * 	export default defineConfig({
- * 	  integrations: [starter()],
+ * 	  integrations: [metascope()],
  * 	})
  * 	```
  */
@@ -36,7 +36,7 @@ export default function astro(options?: Options): AstroIntegration {
 	return {
 		hooks: {
 			'astro:config:setup'({ updateConfig }) {
-				updateConfig({ vite: { plugins: [starter.vite(options)] } })
+				updateConfig({ vite: { plugins: [metascope.vite(options)] } })
 			},
 
 			// Other available hooks, in the order they run. Uncomment as needed.

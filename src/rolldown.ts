@@ -4,7 +4,7 @@
  * @module
  */
 
-import { starter } from './index'
+import { metascope } from './index'
 
 /**
  * Rolldown plugin
@@ -12,13 +12,13 @@ import { starter } from './index'
  * @example
  * 	;```ts
  * 	// rolldown.config.js
- * 	import starter from 'unplugin-metascope/rolldown'
+ * 	import metascope from 'unplugin-metascope/rolldown'
  *
  * 	export default {
- * 	  plugins: [starter()],
+ * 	  plugins: [metascope()],
  * 	}
  * 	```
  */
-const { rolldown } = starter
+const { rolldown } = metascope
 export default rolldown
 export { rolldown as 'module.exports' }

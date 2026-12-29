@@ -4,7 +4,7 @@
  * @module
  */
 
-import { starter } from './index'
+import { metascope } from './index'
 
 /**
  * Rspack plugin
@@ -12,13 +12,13 @@ import { starter } from './index'
  * @example
  * 	;```js
  * 	// rspack.config.js
- * 	import starter from 'unplugin-metascope/rspack'
+ * 	import metascope from 'unplugin-metascope/rspack'
  *
  * 	export default {
- * 	  plugins: [starter()],
+ * 	  plugins: [metascope()],
  * 	}
  * 	```
  */
-const { rspack } = starter
+const { rspack } = metascope
 export default rspack
 export { rspack as 'module.exports' }

@@ -4,7 +4,9 @@
  * @module
  */
 
-import { starter } from './index'
+import type { UnpluginInstance } from 'unplugin'
+import type { Options } from './index'
+import { metascope } from './index'
 
 /**
  * Bun plugin
@@ -12,11 +14,12 @@ import { starter } from './index'
  * @example
  * 	;```ts
  * 	// Build with Bun
- * 	import starter from 'unplugin-metascope/bun'
+ * 	import metascope from 'unplugin-metascope/bun'
  *
- * 	Bun.build({ plugins: [starter()] })
+ * 	Bun.build({ plugins: [metascope()] })
  * 	```
  */
-const { bun } = starter
+// eslint-disable-next-line prefer-destructuring -- The inferred type isn't importable from the declaration file
+const bun: UnpluginInstance<Options | undefined, false>['bun'] = metascope.bun
 export default bun
 export { bun as 'module.exports' }

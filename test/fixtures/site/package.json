@@ -1,0 +1,11 @@
+{
+	"name": "fixture-site",
+	"version": "1.3.0-beta.1",
+	"private": true,
+	"description": "A site for testing build output.",
+	"author": {
+		"name": "Eric Mika",
+		"email": "eric@ericmika.com"
+	},
+	"type": "module"
+}

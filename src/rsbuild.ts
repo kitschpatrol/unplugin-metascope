@@ -4,7 +4,7 @@
  * @module
  */
 
-import { starter } from './index'
+import { metascope } from './index'
 
 /**
  * Rsbuild plugin
@@ -13,13 +13,13 @@ import { starter } from './index'
  * 	;```ts
  * 	// rsbuild.config.ts
  * 	import { defineConfig } from '@rsbuild/core'
- * 	import starter from 'unplugin-metascope/rsbuild'
+ * 	import metascope from 'unplugin-metascope/rsbuild'
  *
  * 	export default defineConfig({
- * 	  plugins: [starter()],
+ * 	  plugins: [metascope()],
  * 	})
  * 	```
  */
-const { rsbuild } = starter
+const { rsbuild } = metascope
 export default rsbuild
 export { rsbuild as 'module.exports' }

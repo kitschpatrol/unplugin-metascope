@@ -4,7 +4,7 @@
  * @module
  */
 
-import { starter } from './index'
+import { metascope } from './index'
 
 // @case-police-ignore webpack
 
@@ -14,13 +14,13 @@ import { starter } from './index'
  * @example
  * 	;```js
  * 	// webpack.config.js
- * 	import starter from 'unplugin-metascope/webpack'
+ * 	import metascope from 'unplugin-metascope/webpack'
  *
  * 	export default {
- * 	  plugins: [starter()],
+ * 	  plugins: [metascope()],
  * 	}
  * 	```
  */
-const { webpack } = starter
+const { webpack } = metascope
 export default webpack
 export { webpack as 'module.exports' }

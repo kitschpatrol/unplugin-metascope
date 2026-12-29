@@ -4,7 +4,7 @@
  * @module
  */
 
-import { starter } from './index'
+import { metascope } from './index'
 
 /**
  * Farm plugin
@@ -12,13 +12,13 @@ import { starter } from './index'
  * @example
  * 	;```ts
  * 	// farm.config.js
- * 	import starter from 'unplugin-metascope/farm'
+ * 	import metascope from 'unplugin-metascope/farm'
  *
  * 	export default {
- * 	  plugins: [starter()],
+ * 	  plugins: [metascope()],
  * 	}
  * 	```
  */
-const { farm } = starter
+const { farm } = metascope
 export default farm
 export { farm as 'module.exports' }
