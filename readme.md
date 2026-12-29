@@ -14,11 +14,34 @@
 
 <!-- short-description -->
 
-**An unplugin project.**
+**Unplugin for saving a version.json file with the build date, Git commit, and package version to your site's build output.**
 
 <!-- /short-description -->
 
 ## Overview
+
+This plugin adds a `version.json` file to your site's build output, so you can check what's deployed by visiting `/version.json`:
+
+```json
+{
+  "date": "2026-12-28T22:22:07.960Z",
+  "deployment": "main",
+  "git": {
+    "branch": "main",
+    "commit": "b0059cf",
+    "commitDate": "2026-12-28T22:22:04.000Z",
+    "tag": "v1.0.5"
+  },
+  "package": {
+    "name": "cad-nauseam",
+    "version": "1.0.5"
+  }
+}
+```
+
+It's a thin wrapper around [metascope](https://github.com/kitschpatrol/metascope), a tool for extracting metadata from software projects. No configuration is required, but you can also save the output of any other metascope template, or define your own.
+
+Built on [unplugin](https://unplugin.unjs.io), it works with Vite, webpack, Rspack, Rsbuild, Rollup, Rolldown, esbuild, Farm, and Bun. An Astro integration and a Nuxt module are also included.
 
 ## Getting started
 
@@ -30,41 +53,60 @@
 
 <!-- /dependencies -->
 
-<!-- development-dependencies -->
-
-### Development dependencies
-
-- [pnpm](https://pnpm.io/) 12.31.0
-
-<!-- /development-dependencies -->
-
-<!-- install -->
+[Git](https://git-scm.com/) must also be on your path to include commit details.
 
 ### Installation
 
-Add it to your project:
+#### 1. Install the plugin package
 
 ```sh
-npm install unplugin-metascope
+npm install --save-dev unplugin-metascope
 ```
 
-<!-- /install -->
+#### 2. Add the plugin to your bundler's configuration file
 
-## Usage
-
-Import the entry point for your bundler and add it to the plugin list.
-
-<details>
+<details open>
 <summary>Vite</summary>
 
-In `vite.config.ts`:
-
 ```ts
-import starter from 'unplugin-metascope/vite'
+// Your vite.config.ts
+import metascope from 'unplugin-metascope/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  plugins: [starter()],
+  plugins: [metascope()],
+})
+```
+
+This also covers SvelteKit and other frameworks configured through `vite.config.ts`.
+
+</details>
+
+<details>
+<summary>Astro</summary>
+
+```ts
+// Your astro.config.ts
+import { defineConfig } from 'astro/config'
+import metascope from 'unplugin-metascope/astro'
+
+export default defineConfig({
+  integrations: [metascope()],
+})
+```
+
+</details>
+
+<details>
+<summary>Nuxt</summary>
+
+```ts
+// Your nuxt.config.ts
+export default defineNuxtConfig({
+  metascope: {
+    // Plugin options here
+  },
+  modules: ['unplugin-metascope/nuxt'],
 })
 ```
 
@@ -73,13 +115,12 @@ export default defineConfig({
 <details>
 <summary>Rollup</summary>
 
-In `rollup.config.js`:
-
 ```js
-import starter from 'unplugin-metascope/rollup'
+// Your rollup.config.js
+import metascope from 'unplugin-metascope/rollup'
 
 export default {
-  plugins: [starter()],
+  plugins: [metascope()],
 }
 ```
 
@@ -88,14 +129,13 @@ export default {
 <details>
 <summary>Rolldown</summary>
 
-In `rolldown.config.ts`:
-
 ```ts
+// Your rolldown.config.ts
 import { defineConfig } from 'rolldown'
-import starter from 'unplugin-metascope/rolldown'
+import metascope from 'unplugin-metascope/rolldown'
 
 export default defineConfig({
-  plugins: [starter()],
+  plugins: [metascope()],
 })
 ```
 
@@ -104,13 +144,12 @@ export default defineConfig({
 <details>
 <summary>webpack</summary>
 
-In `webpack.config.js`:
-
 ```js
-import starter from 'unplugin-metascope/webpack'
+// Your webpack.config.js
+import metascope from 'unplugin-metascope/webpack'
 
 export default {
-  plugins: [starter()],
+  plugins: [metascope()],
 }
 ```
 
@@ -119,13 +158,12 @@ export default {
 <details>
 <summary>Rspack</summary>
 
-In `rspack.config.js`:
-
 ```js
-import starter from 'unplugin-metascope/rspack'
+// Your rspack.config.js
+import metascope from 'unplugin-metascope/rspack'
 
 export default {
-  plugins: [starter()],
+  plugins: [metascope()],
 }
 ```
 
@@ -134,14 +172,13 @@ export default {
 <details>
 <summary>Rsbuild</summary>
 
-In `rsbuild.config.ts`:
-
 ```ts
+// Your rsbuild.config.ts
 import { defineConfig } from '@rsbuild/core'
-import starter from 'unplugin-metascope/rsbuild'
+import metascope from 'unplugin-metascope/rsbuild'
 
 export default defineConfig({
-  plugins: [starter()],
+  plugins: [metascope()],
 })
 ```
 
@@ -150,12 +187,15 @@ export default defineConfig({
 <details>
 <summary>esbuild</summary>
 
-```js
+```ts
 import { build } from 'esbuild'
-import starter from 'unplugin-metascope/esbuild'
+import metascope from 'unplugin-metascope/esbuild'
 
 await build({
-  plugins: [starter()],
+  bundle: true,
+  entryPoints: ['./src/index.ts'],
+  outdir: './dist',
+  plugins: [metascope()],
 })
 ```
 
@@ -164,14 +204,13 @@ await build({
 <details>
 <summary>Farm</summary>
 
-In `farm.config.ts`:
-
 ```ts
+// Your farm.config.ts
 import { defineConfig } from '@farmfe/core'
-import starter from 'unplugin-metascope/farm'
+import metascope from 'unplugin-metascope/farm'
 
 export default defineConfig({
-  plugins: [starter()],
+  plugins: [metascope()],
 })
 ```
 
@@ -181,67 +220,116 @@ export default defineConfig({
 <summary>Bun</summary>
 
 ```ts
-import starter from 'unplugin-metascope/bun'
+import metascope from 'unplugin-metascope/bun'
 
 await Bun.build({
   entrypoints: ['./src/index.ts'],
   outdir: './dist',
-  plugins: [starter()],
+  plugins: [metascope()],
 })
 ```
 
 </details>
 
-<details>
-<summary>Astro</summary>
+## Usage
 
-Astro is not an [official unplugin target](https://unplugin.unjs.io/guide/), but it builds with Vite. The `/astro` entry point is an Astro integration that registers the Vite plugin. It supports Astro 4 through 7.
+Build your site, and `version.json` appears at the root of the output. If your site has a base path, the file is served from there, like `/docs/version.json`.
 
-In `astro.config.ts`:
+If something else in your project already creates the file, like a script or a route, remove it first. SvelteKit builds fail if there's also a prerendered route at the same path.
+
+The `deployment` value is `preview` when the package version is a prerelease, like `1.2.0-beta.1`, and `main` otherwise. Missing values are `null`, so a build without a Git repository or tags still gets every key.
+
+Hosted builds often check out only part of the Git history. In a shallow clone, `tag` is `null` unless the tag was fetched too. `branch` is `HEAD` if the build checks out a commit instead of a branch.
+
+### Options
+
+| Option     | Type                 | Default                                   | Description                                                                                                                                                                                                      |
+| ---------- | -------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fileName` | `string`             | `'version.json'`                          | Path of the generated file, relative to the build output directory.                                                                                                                                              |
+| `template` | `string \| Template` | `'versionJson'`                           | Name of a [built-in metascope template](https://github.com/kitschpatrol/metascope#built-in-templates), or your own [template function](#custom-templates).                                                       |
+| `path`     | `string`             | _nearest directory with a `package.json`_ | Project directory to describe, relative to the working directory. By default, the plugin searches upward from the Vite, Astro, or Nuxt root directory, or from the working directory if you use another bundler. |
+
+You can also set any other option of metascope's [`getMetadata`](https://github.com/kitschpatrol/metascope#getmetadata) function, such as `sources`, `templateData`, or `offline`.
+
+### Built-in templates
+
+Set `template` and `fileName` to save something other than `version.json`. To save several files, add the plugin more than once:
 
 ```ts
-import { defineConfig } from 'astro/config'
-import starter from 'unplugin-metascope/astro'
+// Your vite.config.ts
+import metascope from 'unplugin-metascope/vite'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
-  integrations: [starter()],
+  plugins: [metascope(), metascope({ fileName: 'codemeta.json', template: 'codemeta' })],
 })
 ```
 
-The plugin skips `.astro` files by default. To transform them as well, set `include`:
+Every built-in template except `versionJson` can make network requests, for example to GitHub or npm. Set `offline: true` to skip them.
+
+> [!WARNING]
+>
+> The generated file is public once you deploy your site. Some templates and metascope sources include details you might not want to share, like paths on the machine that ran the build.
+
+### Custom templates
+
+A template is a function that takes the metadata from metascope's [sources](https://github.com/kitschpatrol/metascope#sources) and returns the data to save:
 
 ```ts
-starter({ include: [/\.astro$/v, /\.[cm]?[jt]sx?$/v] })
+// Your vite.config.ts
+import { helpers } from 'unplugin-metascope/api'
+import metascope from 'unplugin-metascope/vite'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    metascope({
+      sources: ['gitStats', 'nodePackageJson'],
+      template: ({ gitStats, nodePackageJson }) => ({
+        commit: helpers.firstOf(gitStats)?.data.commitHashLast,
+        license: helpers.firstOf(nodePackageJson)?.data.license,
+      }),
+    }),
+  ],
+})
 ```
 
-`astro add` does not support entry points below the package root, so add the integration to the config by hand.
+A source can return one record or several, so use `helpers.firstOf` to get the first.
 
-</details>
+List the sources your template reads in `sources`. Otherwise metascope runs all of them, including the ones that make network requests.
 
-## Development notes
+If your site is in a subdirectory of its Git repository, like in a monorepo, `gitStats` is only available to the `versionJson` template. If your own template needs it, set `path` to the root of the repository. Other sources, like `nodePackageJson`, then describe the root package instead of your site.
 
-### Agent skills
+If you'd rather keep the template in its own file, wrap it in the `defineTemplate` function from `unplugin-metascope/api` to get the same autocomplete.
 
-`pnpm install` links agent skills from `@kitschpatrol/shared-config` into
-`.agents/skills` and `.claude/skills`, as configured by the `permissions` and
-`skills` settings in `pnpm-workspace.yaml`. Both directories are ignored by Git.
+### Scripts
 
-### Benchmarks
+If your build doesn't have a bundler configuration file to add a plugin to, you can call `writeMetadataFile` from a script instead. It takes an output directory, relative to the working directory, and the same options as the plugin:
 
-Run `pnpm bench` to measure the example in `test/index.bench.ts`. Run
-`pnpm bench:baseline` to save or replace `test/benchmarks/baseline.json`;
-subsequent `pnpm bench` runs compare against it without overwriting it.
-Use a separate result file for each benchmark you add, and generate baselines
-in a consistent environment. Vitest 4 benchmark JSON files must be regenerated
-with Vitest 5.
+```ts
+import { writeMetadataFile } from 'unplugin-metascope/api'
+
+await writeMetadataFile('./dist')
+```
+
+## Implementation notes
+
+The file goes wherever each framework keeps its public files:
+
+- **Vite**\
+  The plugin only runs in builds for the browser, so server bundles don't get a copy. The file can go missing if a framework skips the client build, like SvelteKit when the root layout sets `csr = false`. In that case, call [`writeMetadataFile`](#scripts) with your `static` directory before the build.
+
+- **Astro**\
+  The integration writes the file when Astro finishes building, instead of registering the Vite plugin. Astro 4 and 5 skip the client build if a site has no client-side JavaScript, so a file from a Vite plugin would go missing.
+
+- **Nuxt**\
+  The module adds the file to Nitro's public assets. Nuxt doesn't publish files that Vite or webpack plugins add outside of `/_nuxt/`. Nuxt also sets up each module only once, so it can't save several files.
+
+The Vite, Astro, and Nuxt development servers don't generate the file.
 
 ## Maintainers
 
-_List maintainer(s) for a repository, along with one way of contacting them (e.g. GitHub link or email)._
-
-## Acknowledgments
-
-_State anyone or anything that significantly helped with the development of your project. State public contact hyper-links if applicable._
+[kitschpatrol](https://github.com/kitschpatrol)
 
 <!-- contributing -->
 
