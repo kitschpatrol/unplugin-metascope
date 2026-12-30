@@ -8,15 +8,16 @@ const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/v
 const fixtureDirectory = path.resolve(import.meta.dirname, 'fixtures/site')
 
 /**
- * Copy the fixture site to a temporary directory and commit it to a new Git
- * repository. The directory is deleted when the test finishes.
+ * Copy the fixture site to a temporary directory, or to a subdirectory of it,
+ * and commit it to a new Git repository. The directory is deleted when the test
+ * finishes.
  */
-export async function createProject() {
+export async function createProject({ subdirectory = '' } = {}) {
 	// Vite needs the real path, and the macOS temp directory is a symlink
 	const temporaryDirectory = await fs.realpath(os.tmpdir())
 	const directory = await fs.mkdtemp(path.join(temporaryDirectory, 'unplugin-metascope-'))
 	onTestFinished(async () => fs.rm(directory, { force: true, maxRetries: 3, recursive: true }))
-	await fs.cp(fixtureDirectory, directory, { recursive: true })
+	await fs.cp(fixtureDirectory, path.join(directory, subdirectory), { recursive: true })
 
 	const git = (...args: string[]) =>
 		execFileSync(

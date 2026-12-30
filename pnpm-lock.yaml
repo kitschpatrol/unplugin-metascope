@@ -201,8 +201,8 @@ importers:
         specifier: ~24.13.6
         version: 24.13.6
       metascope:
-        specifier: ^0.14.0
-        version: 0.14.0(supports-color@9.4.0)
+        specifier: ^0.15.1
+        version: 0.15.1(supports-color@9.4.0)
       unplugin:
         specifier: ^3.8.0
         version: 3.8.0(@farmfe/core@2.0.2(supports-color@9.4.0))(@rsbuild/core@2.3.10(core-js@3.52.0))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.6.0)(rollup@5.2.1)(vite@8.4.6(@types/node@24.13.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.114.4(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@24.13.6))(svgo@4.1.0))
@@ -5777,8 +5777,8 @@ packages:
       electron:
         optional: true
 
-  lognow@0.9.0:
-    resolution: {integrity: sha512-0GHinJ0nUti00L7/SnlVVaO7UoAkTSypsDipYActisXWz+GocCqLCj3eH8C+bpwN5f4sK2WIjBLdgewYhG8HFg==}
+  lognow@0.9.1:
+    resolution: {integrity: sha512-2rbq7439uA02qsyPyTG/gLzs25tASSq7dAyVC2CebqJNqXJOIyfgWENiV6JYWuSU4EPtyq4HSEw5oaOhUqnrQw==}
     engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
     peerDependencies:
       electron: '>=39.8.10'
@@ -5909,8 +5909,8 @@ packages:
     engines: {node: ^24.16.0 || >=26.3.0}
     hasBin: true
 
-  metascope@0.14.0:
-    resolution: {integrity: sha512-VQxjl8ZPYQxO4l63cMlvU0rakiVtuiZ59gWXj7w8T/X5s/MbQFs9J+r68DkDj9ViejTE8Frrly3/m1JuR7CEsA==}
+  metascope@0.15.1:
+    resolution: {integrity: sha512-0vf2D+SGZFhNQjHR4E95zOTd9BpJGtLE1dwQhfZV+zg8JZFYEsyV6o14/9mZHW6F8LUAWinb6yjt6TQLWc0RLQ==}
     engines: {node: ^24.16.0 || >=26.3.0}
     hasBin: true
 
@@ -13958,7 +13958,7 @@ snapshots:
       untildify: 6.0.0
       wrap-ansi: 10.0.2
 
-  lognow@0.9.0:
+  lognow@0.9.1:
     dependencies:
       '@kitschpatrol/node-inspect-extracted': 3.3.6-fork.1
       '@kitschpatrol/safe-stable-stringify': 3.0.1-fork.1
@@ -14305,7 +14305,7 @@ snapshots:
       - electron
       - supports-color
 
-  metascope@0.14.0(supports-color@9.4.0):
+  metascope@0.15.1(supports-color@9.4.0):
     dependencies:
       '@kitschpatrol/tokei': 2.1.0
       '@mshibanami-org/xcode': 1.1.0(supports-color@9.4.0)
@@ -14323,7 +14323,7 @@ snapshots:
       git-url-parse: 17.0.1
       gray-matter-es: 0.2.1
       jiti: 2.7.0
-      lognow: 0.9.0
+      lognow: 0.9.1
       package-json: 10.0.1
       picomatch: 4.0.7
       pkg-types: 2.4.0

@@ -1,5 +1,6 @@
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { generateMetadataFile } from '../src/api'
+import { generateMetadataFile, helpers } from '../src/api'
 import metascope from '../src/vite'
 import { createProject } from './project'
 
@@ -21,6 +22,24 @@ describe('options', () => {
 
 		expect(fileName).toBe('build.json')
 		expect(JSON.parse(source)).toEqual({ hasGitStats: false, hasPackage: true, owner: 'Jane Doe' })
+	})
+
+	it('should give custom templates the Git repository above the project', async () => {
+		const { directory, expected } = await createProject({ subdirectory: 'packages/site' })
+
+		const { source } = await generateMetadataFile({
+			path: path.join(directory, 'packages/site'),
+			sources: ['gitStats', 'nodePackageJson'],
+			template: ({ gitStats, nodePackageJson }) => ({
+				branch: helpers.firstOf(gitStats)?.data.branchCurrent,
+				name: helpers.firstOf(nodePackageJson)?.data.name,
+			}),
+		})
+
+		expect(JSON.parse(source)).toEqual({
+			branch: expected.git.branch,
+			name: expected.package.name,
+		})
 	})
 
 	it.for([

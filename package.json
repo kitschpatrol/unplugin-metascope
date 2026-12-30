@@ -79,7 +79,7 @@
 	},
 	"dependencies": {
 		"@types/node": "~24.13.6",
-		"metascope": "^0.14.0",
+		"metascope": "^0.15.1",
 		"unplugin": "^3.8.0"
 	},
 	"devDependencies": {

@@ -237,7 +237,7 @@ Build your site, and `version.json` appears at the root of the output. If your s
 
 If something else in your project already creates the file, like a script or a route, remove it first. SvelteKit builds fail if there's also a prerendered route at the same path.
 
-The `deployment` value is `preview` when the package version is a prerelease, like `1.2.0-beta.1`, and `main` otherwise. Missing values are `null`, so a build without a Git repository or tags still gets every key.
+The `deployment` value is `preview` when the package version is a prerelease, like `1.2.0-beta.1`, and `main` otherwise. Missing values are `null`, so a build without a Git repository or tags still gets every key. The Git values are also `null` if the repository doesn't track any files in your project's directory, like a new site in a monorepo before you run `git add`.
 
 Hosted builds often check out only part of the Git history. In a shallow clone, `tag` is `null` unless the tag was fetched too. `branch` is `HEAD` if the build checks out a commit instead of a branch.
 
@@ -298,7 +298,7 @@ A source can return one record or several, so use `helpers.firstOf` to get the f
 
 List the sources your template reads in `sources`. Otherwise metascope runs all of them, including the ones that make network requests.
 
-If your site is in a subdirectory of its Git repository, like in a monorepo, `gitStats` is only available to the `versionJson` template. If your own template needs it, set `path` to the root of the repository. Other sources, like `nodePackageJson`, then describe the root package instead of your site.
+If your site is in a subdirectory of its Git repository, like in a monorepo, `gitStats` describes the whole repository, while sources like `nodePackageJson` describe your site.
 
 If you'd rather keep the template in its own file, wrap it in the `defineTemplate` function from `unplugin-metascope/api` to get the same autocomplete.
 
