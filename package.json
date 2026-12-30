@@ -1,11 +1,10 @@
 {
 	"name": "unplugin-metascope",
 	"version": "0.0.0",
-	"description": "Unplugin for saving a version.json file with the build date, Git commit, and package version to your site's build output.",
+	"description": "Unplugin for writing project metadata to your site's build output.",
 	"keywords": [
 		"metascope",
 		"metadata",
-		"version-json",
 		"build-info",
 		"git",
 		"unplugin",
@@ -91,7 +90,7 @@
 		"@rsbuild/core": "^2.3.10",
 		"@rspack/core": "^2.3.7",
 		"@vitest/browser-playwright": "^5.1.2",
-		"astro": "^7.5.3",
+		"astro": "^7.5.4",
 		"bumpp": "^12.3.0",
 		"esbuild": "*",
 		"poptab": "^1.2.4",
@@ -103,7 +102,7 @@
 		"vite": "^8.4.6",
 		"vite5": "npm:vite@^5.4.21",
 		"vitest": "^5.1.2",
-		"webpack": "^5.114.4"
+		"webpack": "^5.114.5"
 	},
 	"peerDependencies": {
 		"@farmfe/core": ">=1",

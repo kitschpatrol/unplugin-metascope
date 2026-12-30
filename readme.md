@@ -14,13 +14,15 @@
 
 <!-- short-description -->
 
-**Unplugin for saving a version.json file with the build date, Git commit, and package version to your site's build output.**
+**Unplugin for writing project metadata to your site's build output.**
 
 <!-- /short-description -->
 
 ## Overview
 
-This plugin adds a `version.json` file to your site's build output, so you can check what's deployed by visiting `/version.json`:
+It's a thin wrapper around [metascope](https://github.com/kitschpatrol/metascope), a tool for extracting metadata from software projects.
+
+Output is highly customizable, but by default this plugin adds a `version.json` file to your site's build output, so you can check what's deployed by visiting `/version.json`:
 
 ```json
 {
@@ -39,9 +41,7 @@ This plugin adds a `version.json` file to your site's build output, so you can c
 }
 ```
 
-It's a thin wrapper around [metascope](https://github.com/kitschpatrol/metascope), a tool for extracting metadata from software projects. No configuration is required, but you can also save the output of any other metascope template, or define your own.
-
-Built on [unplugin](https://unplugin.unjs.io), it works with Vite, webpack, Rspack, Rsbuild, Rollup, Rolldown, esbuild, Farm, and Bun. An Astro integration and a Nuxt module are also included.
+It's built on [unplugin](https://unplugin.unjs.io), so it works with Vite, webpack, Rspack, Rsbuild, Rollup, Rolldown, esbuild, Farm, and Bun. An Astro integration and a Nuxt module are also included.
 
 ## Getting started
 
@@ -312,9 +312,11 @@ import { writeMetadataFile } from 'unplugin-metascope/api'
 await writeMetadataFile('./dist')
 ```
 
+In more complex cases, it's probably easier to just skip this unplugin and call the [metascope](https://github.com/kitschpatrol/metascope#library-1) API directly.
+
 ## Implementation notes
 
-The file goes wherever each framework keeps its public files:
+The generated metadata file goes wherever each framework keeps its public files:
 
 - **Vite**\
   The plugin only runs in builds for the browser, so server bundles don't get a copy. The file can go missing if a framework skips the client build, like SvelteKit when the root layout sets `csr = false`. In that case, call [`writeMetadataFile`](#scripts) with your `static` directory before the build.
