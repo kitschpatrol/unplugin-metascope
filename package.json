@@ -1,6 +1,6 @@
 {
 	"name": "unplugin-metascope",
-	"version": "0.0.0",
+	"version": "1.0.0",
 	"description": "Unplugin for writing project metadata to your site's build output.",
 	"keywords": [
 		"metascope",
