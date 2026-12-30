@@ -20,7 +20,7 @@
 
 ## Overview
 
-It's a thin wrapper around [metascope](https://github.com/kitschpatrol/metascope), a tool for extracting metadata from software projects.
+Bundler plugin for [metascope](https://github.com/kitschpatrol/metascope), a tool for extracting metadata from software projects.
 
 Output is highly customizable, but by default this plugin adds a `version.json` file to your site's build output, so you can check what's deployed by visiting `/version.json`:
 
