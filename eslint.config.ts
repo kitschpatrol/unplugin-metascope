@@ -9,8 +9,6 @@ export default eslintConfig(
 		files: ['playground/package.json'],
 		rules: {
 			'json-package/require-author': 'off',
-			'json-package/require-keywords': 'off',
-			'json-package/require-version': 'off',
 		},
 	},
 )

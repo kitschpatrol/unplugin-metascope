@@ -2,19 +2,6 @@ allowBuilds:
   core-js: false
   esbuild: true
 ignoreWorkspaceRootCheck: true
-minimumReleaseAgeExclude:
-  - '@kitschpatrol/cspell-config@8.16.0'
-  - '@kitschpatrol/eslint-config@8.16.0'
-  - '@kitschpatrol/knip-config@8.16.0'
-  - '@kitschpatrol/mdat-config@8.16.0'
-  - '@kitschpatrol/prettier-config@8.16.0'
-  - '@kitschpatrol/remark-config@8.16.0'
-  - '@kitschpatrol/repo-config@8.16.0'
-  - '@kitschpatrol/shared-config@8.16.0'
-  - '@kitschpatrol/stylelint-config@8.16.0'
-  - '@kitschpatrol/typescript-config@8.16.0'
-  - lognow@0.9.1
-  - metascope@0.15.1
 overrides:
   # Farm 2 declares Vite 5 but never imports it. Remove when Farm drops or updates the dependency.
   '@farmfe/core@2>vite@5': '-'
